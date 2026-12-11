@@ -1,6 +1,7 @@
 <Project>
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
   <ItemGroup>
     <!-- ASP.NET Core / EF Core (.NET 10 LTS) -->
@@ -12,6 +13,8 @@
     <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.Hosting.Systemd" Version="10.0.16" />
+    <!-- Pinned transitive dependency: 10.0.2 (via SqlClient) has a high severity advisory -->
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <!-- Raspberry Pi hardware -->
     <PackageVersion Include="System.Device.Gpio" Version="4.3.0" />
     <PackageVersion Include="Iot.Device.Bindings" Version="4.3.0" />
