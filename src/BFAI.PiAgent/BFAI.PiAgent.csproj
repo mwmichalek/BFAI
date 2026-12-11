@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
-    <!-- Publish for the Pi 5: dotnet publish -c Release -r linux-arm64 --self-contained -->
+    <!-- Publish for the Pi 5 with a self-contained linux-arm64 build (see README). -->
     <RuntimeIdentifiers>linux-arm64</RuntimeIdentifiers>
   </PropertyGroup>
   <ItemGroup>
