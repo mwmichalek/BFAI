@@ -1,0 +1,20 @@
+@page "/"
+@implements IDisposable
+@inject LiveState LiveState
+@inject IDeviceController Devices
+
+<PageTitle>BFAI kiosk</PageTitle>
+
+<button class="bfai-stop" @onclick="Stop">STOP ALL</button>
+<BrewOverview Frame="@LiveState.Latest" />
+
+@code {
+    protected override void OnInitialized() => LiveState.Changed += OnChanged;
+
+    private void OnChanged() => InvokeAsync(StateHasChanged);
+
+    // Local stop: works with no internet and no cloud.
+    private void Stop() => Devices.AllOff();
+
+    public void Dispose() => LiveState.Changed -= OnChanged;
+}

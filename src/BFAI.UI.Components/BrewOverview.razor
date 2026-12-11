@@ -1,0 +1,22 @@
+@* Every probe and device in one frame. *@
+<div class="bfai-overview">
+    @if (Frame is null)
+    {
+        <p>Waiting for data from the brewery...</p>
+    }
+    else
+    {
+        @foreach (var probe in Frame.Probes)
+        {
+            <ProbeTile Name="@probe.ProbeId" Reading="@probe" />
+        }
+        @foreach (var device in Frame.Devices)
+        {
+            <DeviceTile Name="@device.DeviceId" State="@device" />
+        }
+    }
+</div>
+
+@code {
+    [Parameter] public TelemetryFrame? Frame { get; set; }
+}

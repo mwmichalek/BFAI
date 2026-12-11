@@ -1,0 +1,40 @@
+@page "/"
+@using Microsoft.AspNetCore.SignalR.Client
+@implements IAsyncDisposable
+@inject IConfiguration Configuration
+
+<PageTitle>BFAI dashboard</PageTitle>
+
+<p>Connection: @(hub?.State.ToString() ?? "not started")</p>
+<BrewOverview Frame="@latest" />
+
+@code {
+    private HubConnection? hub;
+    private TelemetryFrame? latest;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var apiBaseUrl = Configuration["ApiBaseUrl"] ?? "https://localhost:7100";
+        hub = new HubConnectionBuilder()
+            .WithUrl(new Uri(new Uri(apiBaseUrl), BrewHubContract.Route))
+            .WithAutomaticReconnect()
+            .Build();
+
+        hub.On<TelemetryFrame>(nameof(IDashboardClient.ReceiveTelemetry), frame =>
+        {
+            latest = frame;
+            InvokeAsync(StateHasChanged);
+        });
+
+        await hub.StartAsync();
+        await hub.InvokeAsync("JoinAsDashboard");
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (hub is not null)
+        {
+            await hub.DisposeAsync();
+        }
+    }
+}

@@ -1,0 +1,16 @@
+@* Shows one heater, pump or switch. *@
+<div class="bfai-device @(State?.IsOn == true ? "on" : "off")">
+    <div class="bfai-device-name">@Name</div>
+    <div class="bfai-device-state">
+        @(State is null ? "unknown" : State.IsOn ? "ON" : "OFF")
+        @if (State?.DutyPercent is double duty)
+        {
+            <span> (@duty.ToString("0")%)</span>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+    [Parameter] public DeviceState? State { get; set; }
+}

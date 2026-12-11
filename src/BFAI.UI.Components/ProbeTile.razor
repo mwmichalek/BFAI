@@ -1,0 +1,10 @@
+@* Shows one temperature probe. Shared by the Pi kiosk, the cloud dashboard and the phone app. *@
+<div class="bfai-probe">
+    <div class="bfai-probe-name">@Name</div>
+    <div class="bfai-probe-value">@(Reading is null ? "--" : $"{Reading.Celsius:0.0} °C")</div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+    [Parameter] public ProbeReading? Reading { get; set; }
+}
