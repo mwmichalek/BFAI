@@ -5,6 +5,9 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// OpenTelemetry, health checks and service discovery; shows up in the Aspire dashboard locally.
+builder.AddServiceDefaults();
+
 // Azure SQL free offer. Connection string lives in user secrets locally and App Service config in Azure.
 builder.Services.AddDbContext<BfaiDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Bfai")));
@@ -25,7 +28,7 @@ var app = builder.Build();
 
 app.UseCors();
 
-app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+app.MapDefaultEndpoints();
 
 app.MapGet("/api/batches", async (BfaiDbContext db) =>
     await db.Batches.OrderByDescending(b => b.StartedAt).Take(50).ToListAsync());

@@ -5,6 +5,9 @@ using BFAI.PiAgent.Workers;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// OpenTelemetry and health checks. On the Pi, telemetry export is off unless OTEL_EXPORTER_OTLP_ENDPOINT is set.
+builder.AddServiceDefaults();
+
 // Runs as a systemd service on the Pi; a no-op elsewhere.
 builder.Host.UseSystemd();
 
@@ -30,6 +33,7 @@ builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 
 var app = builder.Build();
 
+app.MapDefaultEndpoints();
 app.UseAntiforgery();
 app.MapStaticAssets();
 app.MapRazorComponents<App>()

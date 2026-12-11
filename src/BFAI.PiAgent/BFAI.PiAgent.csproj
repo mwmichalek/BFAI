@@ -11,6 +11,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\BFAI.Contracts\BFAI.Contracts.csproj" />
+    <ProjectReference Include="..\BFAI.ServiceDefaults\BFAI.ServiceDefaults.csproj" />
     <ProjectReference Include="..\BFAI.UI.Components\BFAI.UI.Components.csproj" />
   </ItemGroup>
 </Project>

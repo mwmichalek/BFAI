@@ -1,5 +1,7 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/BFAI.AppHost/BFAI.AppHost.csproj" />
+    <Project Path="src/BFAI.ServiceDefaults/BFAI.ServiceDefaults.csproj" />
     <Project Path="src/BFAI.Contracts/BFAI.Contracts.csproj" />
     <Project Path="src/BFAI.UI.Components/BFAI.UI.Components.csproj" />
     <Project Path="src/BFAI.Api/BFAI.Api.csproj" />

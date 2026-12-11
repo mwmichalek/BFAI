@@ -8,5 +8,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\BFAI.Contracts\BFAI.Contracts.csproj" />
+    <ProjectReference Include="..\BFAI.ServiceDefaults\BFAI.ServiceDefaults.csproj" />
   </ItemGroup>
 </Project>
